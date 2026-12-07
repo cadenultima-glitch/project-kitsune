@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Kitsune // Personal Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="fox-icon">🦊</span>
+      <div>
+        <h1>PROJECT KITSUNE</h1>
+        <p class="subtitle">LOCAL KNOWLEDGE & RESOURCE DATABASE</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="exportBtn" class="btn secondary">Export JSON</button>
+      <label for="importInput" class="btn secondary">Import JSON</label>
+      <input type="file" id="importInput" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search frequencies, commands, games, songs, or tags...">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Radio & SDR">Radio & SDR</button>
+        <button class="filter-btn" data-category="Linux & Android">Linux & Android</button>
+        <button class="filter-btn" data-category="Gaming">Gaming</button>
+        <button class="filter-btn" data-category="Vocaloid & Music">Vocaloid & Music</button>
+      </div>
+    </section>
+
+    <section class="add-panel">
+      <h2>+ Add New Entry</h2>
+      <form id="entryForm">
+        <div class="form-grid">
+          <input type="text" id="titleInput" placeholder="Title (e.g., NOAA Weather Radio)" required>
+          <select id="categoryInput" required>
+            <option value="Radio & SDR">Radio & SDR</option>
+            <option value="Linux & Android">Linux & Android</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Vocaloid & Music">Vocaloid & Music</option>
+          </select>
+          <input type="text" id="metaInput" placeholder="Key Spec / Freq / Command (e.g., 162.550 MHz)" required>
+          <input type="text" id="tagsInput" placeholder="Tags (comma-separated, e.g., sdr, weather, vhf)">
+        </div>
+        <textarea id="notesInput" rows="2" placeholder="Notes, commands, or details..."></textarea>
+        <button type="submit" class="btn primary">Save to Database</button>
+      </form>
+    </section>
+
+    <section class="stats-bar">
+      <span id="entryCount">0 Entries Loaded</span>
+      <button id="resetBtn" class="btn danger-text">Reset Default Data</button>
+    </section>
+
+    <section id="databaseGrid" class="grid"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
